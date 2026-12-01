@@ -1,0 +1,103 @@
+(footprint "Fuse_Schurter_PFRA_L7.9mm_W3.1mm_P5.10mm"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Schurter PFRA, PTC-Sicherung radial, Gehäuse 7,9 x 3,1 mm, Raster 5,1 mm")
+	(tags "PTC Polyfuse Schurter PFRA radial")
+	(property "Reference" ""
+		(at 2.55 -2.7 0)
+		(layer "F.SilkS")
+		(uuid "7e1a8de9-e7a4-4ebd-8b83-0a3ef236e6bb")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Value" "Fuse_Schurter_PFRA_L7.9mm_W3.1mm_P5.10mm"
+		(at 2.55 2.7 0)
+		(layer "F.Fab")
+		(uuid "4c2e52ed-5d69-447d-89d6-21d222e256d7")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "d1eebfd8-90f8-4319-b483-1ce956d79b9c")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "82a4096c-fe06-43b4-9a98-483c24c75249")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -1.52 -1.67)
+		(end 6.62 1.67)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "cd19d327-bc89-4712-8337-e98688e6ec4a")
+	)
+	(fp_rect
+		(start -1.75 -1.9)
+		(end 6.85 1.9)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "96353c35-67cf-4d42-9461-f740717bd3ad")
+	)
+	(fp_rect
+		(start -1.4 -1.55)
+		(end 6.5 1.55)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "190fb190-f82f-41ab-b9b4-ad9653bf4583")
+	)
+	(pad "1" thru_hole rect
+		(at 0 0)
+		(size 1.8 1.8)
+		(drill 0.9)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "693851c9-ef5d-4c86-84b1-4ea509eeb80b")
+	)
+	(pad "2" thru_hole circle
+		(at 5.1 0)
+		(size 1.8 1.8)
+		(drill 0.9)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "0d26d927-bc8b-45ef-9aa6-de51caeaf0af")
+	)
+	(embedded_fonts no)
+)

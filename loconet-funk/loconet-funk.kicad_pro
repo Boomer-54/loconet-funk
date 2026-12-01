@@ -243,7 +243,7 @@
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": ""
+      "sch_revision": "0.1"
     },
     "layer_pairs": [],
     "layer_presets": [],
@@ -517,17 +517,18 @@
         "wire_width": 6
       },
       {
-        "name": "Power",
-        "priority": 0,
-        "track_width": 1.0,
+        "bus_width": 12,
         "clearance": 0.2,
+        "line_style": 0,
+        "name": "Power",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 0,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 1.0,
+        "tuning_profile": "",
         "via_diameter": 1.0,
         "via_drill": 0.5,
-        "wire_width": 6,
-        "bus_width": 12,
-        "line_style": 0,
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "schematic_color": "rgba(0, 0, 0, 0.000)"
+        "wire_width": 6
       }
     ],
     "meta": {
@@ -673,14 +674,26 @@
           "label": "Datasheet",
           "name": "Datasheet",
           "show": true
+        },
+        {
+          "group_by": false,
+          "label": "#",
+          "name": "${ITEM_NUMBER}",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Beschreibung",
+          "name": "Description",
+          "show": false
         }
       ],
       "filter_string": "",
       "group_symbols": true,
       "include_excluded_from_bom": true,
-      "name": "Default Editing",
+      "name": "",
       "sort_asc": true,
-      "sort_field": "Referenz"
+      "sort_field": "Reference"
     },
     "bus_aliases": {},
     "connection_grid_size": 50.0,
@@ -720,13 +733,18 @@
       {
         "filename": "loconet-funk.kicad_sch",
         "name": "loconet-funk",
-        "uuid": "00000000-0000-0000-0000-000000000000"
+        "uuid": "17f22eda-25a0-4e42-a981-ac19e3fed69d"
       }
     ],
     "used_designators": "",
     "variants": []
   },
-  "sheets": [],
+  "sheets": [
+    [
+      "17f22eda-25a0-4e42-a981-ac19e3fed69d",
+      "loconet-funk"
+    ]
+  ],
   "text_variables": {},
   "tuning_profiles": {
     "meta": {

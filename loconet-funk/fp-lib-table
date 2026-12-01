@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "loconet-funk") (type "KiCad") (uri "${KIPRJMOD}/loconet-funk.pretty") (options "") (descr "Projektbibliothek"))
+)

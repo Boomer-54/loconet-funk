@@ -17,7 +17,7 @@ Firmware kompiliert (noch nicht auf Hardware getestet).
 ## Versorgung
 
 12 V DC über Hohlbuchse J1 (5,5/2,1) oder Klemme J2 (MKDS 5,08), Netzteil 1 A.
-D1 Verpolschutz, F1 Polyfuse 0,55 A, D2 TVS. TRACO TSR 1-2450 macht 5 V für den XIAO
+D1 Verpolschutz, F1 PTC-Sicherung PFRA.050 (0,5 A), D2 TVS. TRACO TSR 1-2450 macht 5 V für den XIAO
 (über D3, damit USB nicht zurückspeist). Die LocoNet-Stufe hängt am 3V3-Ausgang des XIAO.
 
 ## LocoNet-Anbindung
@@ -29,8 +29,8 @@ Last am Bus ≥ 47 kΩ.
 
 | RJ12 | Signal | Quelle bei RELAIS = high |
 |---|---|---|
-| 6 | RailSync + | 12 V über Q6 (IRF9540N), D9 und F2 (Polyfuse 0,25 A) |
-| 1 | RailSync − | GND über D14 und Q7 (BS170) |
+| 6 | RailSync + | 12 V über Q6 (IRF9540N), D9 und F2 (PFRA.050, 0,5 A) |
+| 1 | RailSync − | GND über D14 und Q7 (IRLZ34N) |
 | 3, 4 | LocoNet | 15-mA-Stromquelle LM317L + 82 Ω über D10 |
 
 Q5 zieht das Gate von Q6 über R18/R19 auf ca. −8 V (Vgs), 12V_SW schaltet über R20/R21 Q7 mit.
@@ -93,18 +93,18 @@ und RailSync 1,0 mm, GND-Fläche auf der Unterseite (wie beim Servoboard).
 - Oben rechts: XIAO, USB-C an der Oberkante (zum Flashen im eingebauten Zustand)
 - Rechts Mitte: Bus-Master (Q5–Q7, LM317L), daneben RailSync-Erkennung
 
-Das Layout erzeugt `tools/gen_pcb.py`: Platzierung aus der Tabelle `PLACE`,
-Entflechtung mit Freerouting, danach GND-Fläche. Zum Neuaufbau:
+Transistoren und LM317L im Footprint TO-92L_HandSolder (größere Pads zum Löten),
+Q6/Q7 im TO-220. Footprint der PTC-Sicherungen (Schurter PFRA, Raster 5,1 mm) in der
+Projektbibliothek `loconet-funk/loconet-funk.pretty`.
+
+Prüfen:
 
 ```bash
-python3 tools/gen_pcb.py --route
-kicad-cli pcb drc --schematic-parity --refill-zones --save-board loconet-funk/loconet-funk.kicad_pcb
+kicad-cli pcb drc --schematic-parity --refill-zones loconet-funk/loconet-funk.kicad_pcb
 ```
 
-## Schaltplan neu erzeugen
+## Skripte in `tools/`
 
-Der Schaltplan wird von `tools/gen_sch.py` erzeugt (Netz-Labels an den Pins, keine Drähte):
-
-```bash
-python3 tools/gen_sch.py
-```
+`gen_sch.py` und `gen_pcb.py` haben den ersten Entwurf von Schaltplan und Layout erzeugt.
+Seitdem wird in KiCad weitergearbeitet. **Nicht mehr ausführen**, sie würden die
+Änderungen überschreiben.
