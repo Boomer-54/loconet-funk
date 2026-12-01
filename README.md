@@ -1,0 +1,64 @@
+# LocoNet-Funkbrücke (ESP-NOW)
+
+Verbindet zwei LocoNet-Abschnitte drahtlos. Zwei identische Boards mit
+Seeed XIAO ESP32-C3 (gesockelt) sprechen per ESP-NOW miteinander – ohne Router.
+KiCad-Projekt und Schaltplan als PDF liegen in [`loconet-funk/`](loconet-funk/).
+
+Stand: Schaltplan Rev. 0.1, noch kein Layout, noch keine Firmware.
+
+## Prinzip
+
+- Jedes Board ist ein vollwertiger LocoNet-Teilnehmer: Paket empfangen,
+  per Funk weitergeben, auf der anderen Seite mit Backoff/Kollisionserkennung neu senden.
+- Dasselbe Board erkennt beim Start, ob es an der Zentrale hängt oder am entfernten Abschnitt.
+  Nur am entfernten Abschnitt schaltet es per MOSFET die Bus-Versorgung zu.
+
+## Versorgung
+
+12 V DC über Hohlbuchse J1 (5,5/2,1) oder Klemme J2 (MKDS 5,08), Netzteil 1 A.
+D1 Verpolschutz, F1 Polyfuse 0,55 A, D2 TVS. TRACO TSR 1-2450 macht 5 V für den XIAO
+(über D3, damit USB nicht zurückspeist). Die LocoNet-Stufe hängt am 3V3-Ausgang des XIAO.
+
+## LocoNet-Anbindung
+
+Gleiche Stufe wie beim [Servoboard](../loconet-pico): 3,3-V-Logik, nicht invertiert,
+Last am Bus ≥ 47 kΩ.
+
+## Bus-Master (entfernter Abschnitt)
+
+| RJ12 | Signal | Quelle bei RELAIS = high |
+|---|---|---|
+| 6 | RailSync + | 12 V über Q6 (IRF9540N), D9 und F2 (Polyfuse 0,25 A) |
+| 1 | RailSync − | GND über D14 und Q7 (BS170) |
+| 3, 4 | LocoNet | 15-mA-Stromquelle LM317L + 82 Ω über D10 |
+
+Q5 zieht das Gate von Q6 über R18/R19 auf ca. −8 V (Vgs), 12V_SW schaltet über R20/R21 Q7 mit.
+D9 und D14 sperren die Body-Dioden der MOSFETs, D10 sperrt Rückspeisung in U2,
+wenn das Board an der Zentrale hängt. R13 hält beim Booten alles aus.
+Gelbe LED D11 zeigt den Master-Betrieb an.
+
+## RailSync-Erkennung
+
+D12/D13 + R16/R17 + C6 an GPIO3 (ADC). Liegt beim Start (Q6 aus) Spannung auf RailSync
+oder ist LOCONET schon hochgezogen, bleiben Q6/Q7 aus.
+
+## XIAO-Belegung
+
+| Pin | GPIO | Funktion |
+|---|---|---|
+| D1 | 3 | RS_SENSE (ADC1) |
+| D2 | 4 | LN_TX |
+| D3 | 5 | LN_RX |
+| D4 | 6 | RELAIS (Bus-Master über Q5/Q6/Q7) |
+| D5 | 7 | LED_STATUS (blau) |
+| D10 | 10 | TASTER „Koppeln“ |
+
+Frei: D0/GPIO2, D8/GPIO8, D9/GPIO9 (Strapping-Pins) und D6/D7 (UART0, Boot-Ausgabe).
+
+## Schaltplan neu erzeugen
+
+Der Schaltplan wird von `tools/gen_sch.py` erzeugt (Netz-Labels an den Pins, keine Drähte):
+
+```bash
+python3 tools/gen_sch.py
+```
