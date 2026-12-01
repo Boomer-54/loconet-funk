@@ -4,3 +4,4 @@ erc.rpt
 fp-info-cache
 __pycache__/
 *.lck
+firmware/**/build/

@@ -4,7 +4,7 @@ Verbindet zwei LocoNet-Abschnitte drahtlos. Zwei identische Boards mit
 Seeed XIAO ESP32-C3 (gesockelt) sprechen per ESP-NOW miteinander – ohne Router.
 KiCad-Projekt und Schaltplan als PDF liegen in [`loconet-funk/`](loconet-funk/).
 
-Stand: Schaltplan Rev. 0.1, noch kein Layout, noch keine Firmware.
+Stand: Schaltplan Rev. 0.1, Firmware kompiliert (noch nicht auf Hardware getestet), noch kein Layout.
 
 ## Prinzip
 
@@ -54,6 +54,33 @@ oder ist LOCONET schon hochgezogen, bleiben Q6/Q7 aus.
 | D10 | 10 | TASTER „Koppeln“ |
 
 Frei: D0/GPIO2, D8/GPIO8, D9/GPIO9 (Strapping-Pins) und D6/D7 (UART0, Boot-Ausgabe).
+
+## Firmware
+
+[`firmware/LocoNetBruecke/`](firmware/LocoNetBruecke/), Arduino-IDE mit esp32-Core 3.x,
+Board „XIAO_ESP32C3“. Beide Boards bekommen dieselbe Firmware.
+
+- `LnEsp32.*`: LocoNet-Schicht, portiert von [PicoLocoNet](https://github.com/Boomer-54/PicoLocoNet)
+  (UART1 auf GPIO4/5, Busruhe, Echo-Kollisionserkennung, BREAK, Wiederholungen).
+  Frames bis 48 Byte, damit die Brücke alles weiterreicht.
+- Eigene Frames liest `service()` als Echo, sie gehen nicht zurück in den Funk.
+- Funk: ESP-NOW auf Kanal 1, ein Paket nach dem anderen (Reihenfolge bleibt), bis zu
+  3 Wiederholungen, doppelte Pakete werden über eine Sequenznummer aussortiert.
+- **Koppeln:** Taster an beiden Boards 2 s halten (blaue LED blinkt schnell).
+  Der Partner wird im Flash gespeichert.
+- **Bus-Master:** Ein Board schaltet RailSync und Stromquelle nur ein, wenn bei ihm keine
+  Zentrale zu sehen ist **und** der Partner meldet, dass er an einer Zentrale hängt.
+  Wird die Zentrale erst nach der Brücke eingeschaltet, speist deshalb keine Seite in sie ein.
+- Diagnose alle 10 s auf der USB-Konsole (115200 Baud).
+
+| Blaue LED | Bedeutung |
+|---|---|
+| kurzer Blitz alle 2 s | nicht gekoppelt |
+| langsam blinkend | gekoppelt, Partner nicht erreichbar |
+| an, flackert bei Verkehr | Verbindung steht |
+| schnell blinkend | Koppeln läuft |
+
+Gelbe LED: Board ist Bus-Master (direkt von 12V_SW).
 
 ## Schaltplan neu erzeugen
 
