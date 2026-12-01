@@ -4,7 +4,8 @@ Verbindet zwei LocoNet-Abschnitte drahtlos. Zwei identische Boards mit
 Seeed XIAO ESP32-C3 (gesockelt) sprechen per ESP-NOW miteinander – ohne Router.
 KiCad-Projekt und Schaltplan als PDF liegen in [`loconet-funk/`](loconet-funk/).
 
-Stand: Schaltplan Rev. 0.1, Firmware kompiliert (noch nicht auf Hardware getestet), noch kein Layout.
+Stand: Schaltplan und Layout Rev. 0.1 (DRC ohne Fehler, noch nicht gefertigt),
+Firmware kompiliert (noch nicht auf Hardware getestet).
 
 ## Prinzip
 
@@ -81,6 +82,24 @@ Board „XIAO_ESP32C3“. Beide Boards bekommen dieselbe Firmware.
 | schnell blinkend | Koppeln läuft |
 
 Gelbe LED: Board ist Bus-Master (direkt von 12V_SW).
+
+## Layout
+
+100 × 70 mm, 2 Lagen, nur THT, vier M3-Löcher. Leiterbahnen 0,4 mm, Versorgung
+und RailSync 1,0 mm, GND-Fläche auf der Unterseite (wie beim Servoboard).
+
+- Links: Hohlbuchse J1 und Klemme J2, Versorgung
+- Unten: LocoNet-Buchsen J5/J6, LocoNet-Stufe
+- Oben rechts: XIAO, USB-C an der Oberkante (zum Flashen im eingebauten Zustand)
+- Rechts Mitte: Bus-Master (Q5–Q7, LM317L), daneben RailSync-Erkennung
+
+Das Layout erzeugt `tools/gen_pcb.py`: Platzierung aus der Tabelle `PLACE`,
+Entflechtung mit Freerouting, danach GND-Fläche. Zum Neuaufbau:
+
+```bash
+python3 tools/gen_pcb.py --route
+kicad-cli pcb drc --schematic-parity --refill-zones --save-board loconet-funk/loconet-funk.kicad_pcb
+```
 
 ## Schaltplan neu erzeugen
 
