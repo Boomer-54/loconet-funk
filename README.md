@@ -1,7 +1,8 @@
 # LocoNet-Funkbrücke (ESP-NOW)
 
 Verbindet zwei LocoNet-Abschnitte drahtlos. Zwei identische Boards mit
-Seeed XIAO ESP32-C3 (gesockelt) sprechen per ESP-NOW miteinander – ohne Router.
+Seeed XIAO ESP32-C3 oder ESP32-C6 (gesockelt, gleiche Pinbelegung) sprechen per
+ESP-NOW miteinander – ohne Router. C3 und C6 lassen sich auch mischen.
 KiCad-Projekt und Schaltplan als PDF liegen in [`loconet-funk/`](loconet-funk/).
 
 Stand: Schaltplan und Layout Rev. 0.1 (DRC ohne Fehler, noch nicht gefertigt),
@@ -59,7 +60,8 @@ Frei: D0/GPIO2, D8/GPIO8, D9/GPIO9 (Strapping-Pins) und D6/D7 (UART0, Boot-Ausga
 ## Firmware
 
 [`firmware/LocoNetBruecke/`](firmware/LocoNetBruecke/), Arduino-IDE mit esp32-Core 3.x,
-Board „XIAO_ESP32C3“. Beide Boards bekommen dieselbe Firmware.
+Board „XIAO_ESP32C3“ bzw. „XIAO_ESP32C6“. Beide Boards bekommen dieselbe Firmware.
+Beim C6 schaltet `EXTERNE_ANTENNE` zwischen u.FL-Buchse (1) und Keramikantenne (0).
 
 - `LnEsp32.*`: LocoNet-Schicht, portiert von [PicoLocoNet](https://github.com/Boomer-54/PicoLocoNet)
   (UART1 auf GPIO4/5, Busruhe, Echo-Kollisionserkennung, BREAK, Wiederholungen).

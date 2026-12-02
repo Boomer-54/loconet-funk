@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// LocoNet für den ESP32-C3 (arduino-esp32 3.x), ohne LocoNet.h.
+// LocoNet für den ESP32-C3/C6 (arduino-esp32 3.x), ohne LocoNet.h.
 // Portierung von PicoLocoNet (https://github.com/Boomer-54/PicoLocoNet):
 // Die Bits macht der Hardware-UART, die Klasse kümmert sich um Frames,
 // Prüfsumme, Busruhe, Kollisionserkennung über das Echo und Wiederholungen.
@@ -22,7 +22,7 @@
 
 class LnEsp32 {
 public:
-  // uart = Serial1 (UART1 des ESP32-C3), Pins frei wählbar über die GPIO-Matrix
+  // uart = Serial1 (UART1 des ESP32-C3/C6), Pins frei wählbar über die GPIO-Matrix
   void begin(HardwareSerial &uart, uint8_t txPin, uint8_t rxPin);
 
   // Liest empfangene Bytes. true, wenn ein kompletter Frame mit gültiger

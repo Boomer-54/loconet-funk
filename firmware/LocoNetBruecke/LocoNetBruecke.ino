@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MIT
 // LocoNet-Funkbrücke: verbindet zwei LocoNet-Abschnitte per ESP-NOW.
-// Board: Seeed XIAO ESP32-C3 auf der Platine loconet-funk (beide Seiten gleich).
+// Board: Seeed XIAO ESP32-C3 oder ESP32-C6 auf der Platine loconet-funk
+// (beide Seiten gleich). In der Arduino-IDE das passende Board wählen,
+// die Pins laufen über D1..D10 und stimmen damit für beide.
 //
 // - Jeder Frame vom eigenen Bus geht per Funk an das Partnerboard und wird dort
 //   mit Busruhe, Kollisionserkennung und Wiederholung neu gesendet.
@@ -22,12 +24,13 @@
 #include "LnEsp32.h"
 
 // ---------- Pins (Schaltplan loconet-funk) ----------
-const uint8_t PIN_RS_SENSE = D1;  // GPIO3, ADC: RailSync-Erkennung
-const uint8_t PIN_LN_TX = D2;     // GPIO4
-const uint8_t PIN_LN_RX = D3;     // GPIO5
-const uint8_t PIN_MASTER = D4;    // GPIO6, Netz RELAIS: Q5 -> Q6/Q7
-const uint8_t PIN_LED = D5;       // GPIO7, blaue LED
-const uint8_t PIN_TASTER = D10;   // GPIO10, „Koppeln“ gegen GND
+//                                   C3 / C6
+const uint8_t PIN_RS_SENSE = D1;  // GPIO3 / GPIO1, ADC: RailSync-Erkennung
+const uint8_t PIN_LN_TX = D2;     // GPIO4 / GPIO2
+const uint8_t PIN_LN_RX = D3;     // GPIO5 / GPIO21
+const uint8_t PIN_MASTER = D4;    // GPIO6 / GPIO22, Netz RELAIS: Q5 -> Q6/Q7
+const uint8_t PIN_LED = D5;       // GPIO7 / GPIO23, blaue LED
+const uint8_t PIN_TASTER = D10;   // GPIO10 / GPIO18, „Koppeln“ gegen GND
 
 // ---------- Einstellungen ----------
 #define FUNK_KANAL 1            // muss auf beiden Boards gleich sein
@@ -37,6 +40,7 @@ const uint8_t PIN_TASTER = D10;   // GPIO10, „Koppeln“ gegen GND
 #define STATUS_INTERVALL_MS 500
 #define VERBINDUNG_TIMEOUT_MS 2000
 #define FUNK_VERSUCHE 3
+#define EXTERNE_ANTENNE 1       // nur XIAO ESP32-C6: 1 = u.FL-Buchse, 0 = Keramikantenne
 #define DEBUG 1
 
 // ---------- Funkprotokoll ----------
@@ -267,6 +271,11 @@ void ledService() {
 void setup() {
   pinMode(PIN_MASTER, OUTPUT);
   digitalWrite(PIN_MASTER, LOW);  // nie als Master starten
+#ifdef WIFI_ANT_CONFIG
+  // XIAO ESP32-C6: HF-Schalter zwischen Keramikantenne und u.FL-Buchse.
+  // WIFI_ENABLE hat die Board-Variante schon auf LOW (HF-Schalter an) gesetzt.
+  digitalWrite(WIFI_ANT_CONFIG, EXTERNE_ANTENNE ? HIGH : LOW);
+#endif
   pinMode(PIN_LED, OUTPUT);
   pinMode(PIN_TASTER, INPUT_PULLUP);
   analogReadResolution(12);
