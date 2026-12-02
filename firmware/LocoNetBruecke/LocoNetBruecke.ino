@@ -119,13 +119,15 @@ bool funkInQueue(uint8_t typ, const uint8_t *daten, uint8_t n) {
   return true;
 }
 
-// Ein Paket nach dem anderen, damit die Reihenfolge auch bei Wiederholungen stimmt
+// Ein Paket nach dem anderen, damit die Reihenfolge auch bei Wiederholungen stimmt.
+// Verluste zählen nur bei bestehender Verbindung, sonst zählt jeder Status,
+// den wir schicken, während der Partner aus ist oder neu startet.
 void funkService() {
   if (funkUnterwegs) {
     if (funkErgebnis < 0) return;
     funkUnterwegs = false;
     if (funkErgebnis == 1 || ++funkVersuche >= FUNK_VERSUCHE) {
-      if (funkErgebnis != 1) zFunkVerloren++;
+      if (funkErgebnis != 1 && verbunden()) zFunkVerloren++;
       funkTail = (funkTail + 1) % FUNK_TXQ;
       funkVersuche = 0;
     }
@@ -137,7 +139,7 @@ void funkService() {
   if (esp_now_send(partner, e.d, e.len) != ESP_OK) {
     funkUnterwegs = false;
     funkTail = (funkTail + 1) % FUNK_TXQ;
-    zFunkVerloren++;
+    if (verbunden()) zFunkVerloren++;
   }
 }
 
