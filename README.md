@@ -3,10 +3,12 @@
 Verbindet zwei LocoNet-Abschnitte drahtlos. Zwei identische Boards mit
 Seeed XIAO ESP32-C3 oder ESP32-C6 (gesockelt, gleiche Pinbelegung) sprechen per
 ESP-NOW miteinander – ohne Router. C3 und C6 lassen sich auch mischen.
-KiCad-Projekt und Schaltplan als PDF liegen in [`loconet-funk/`](loconet-funk/).
+Das KiCad-Projekt liegt in [`loconet-funk/`](loconet-funk/).
 
-Stand: Schaltplan und Layout Rev. 0.1 (DRC ohne Fehler, noch nicht gefertigt),
-Firmware kompiliert (noch nicht auf Hardware getestet).
+Stand: Schaltplan und Layout Rev. 0.1 (DRC ohne Fehler, noch nicht gefertigt).
+Firmware auf zwei XIAO ESP32-C6 getestet: LocoNet über Funk läuft einwandfrei,
+an einer YaMoRC YD7001 mit Rocrail. Als LocoNet-Stufe diente dabei ein
+[Servoboard](https://github.com/Boomer-54/loconet-pico) ohne Pico.
 
 ## Prinzip
 
