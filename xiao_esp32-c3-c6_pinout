@@ -1,0 +1,15 @@
+
+
+
+                        ┌──[USB-C]──┐
+               D0  ●  1 │           │ 14  ●  5V
+               D1  ●  2 │           │ 13  ●  GND
+ PIN_LN_TX   = D2  ●  3 │           │ 12  ●  3V3
+ PIN_LN_RX   = D3  ●  4 │   XIAO    │ 11  ●  D10   PIN_TASTER = D10
+ PIN_MASTER  = D4  ●  5 │           │ 10  ●  D9
+ PIN_LED     = D5  ●  6 │           │  9  ●  D8
+               D6  ●  7 │           │  8  ●  D7
+                        └───────────┘
+                     
+                     
+                     
