@@ -12,8 +12,10 @@ Das KiCad-Projekt liegt in [`loconet-funk/`](loconet-funk/).
 Stand: Rev. 0.2 gefertigt, aufgebaut und mit zwei XIAO ESP32-C6 in Betrieb
 an einer YaMoRC YD7001 mit Rocrail. LocoNet läuft in beide Richtungen über Funk:
 Rückmelder am entfernten Abschnitt werden erkannt, ihre Belegtmeldungen kommen
-an der Zentrale an. Fertigungsdaten (JLCPCB) liegen in
-[`loconet-funk/production/`](loconet-funk/production/).
+an der Zentrale an. Die Platinen hat [Fischer Leiterplatten](https://www.pcb-supermarkt.de)
+(pcb-supermarkt.de) ohne Probleme gefertigt. Die Fertigungsdaten liegen in
+[`loconet-funk/production/`](loconet-funk/production/): `loconet-funk.zip` mit
+Gerber und Bohrdaten, dazu Stückliste und Bestückungsliste vom Fabrication Toolkit.
 
 Vorher wurde die Firmware mit einem [Servoboard](https://github.com/Boomer-54/loconet-pico)
 ohne Pico als LocoNet-Stufe getestet. Pinübersicht des XIAO mit den Funktionen:
